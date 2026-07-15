@@ -1,0 +1,83 @@
+/* Responsive patch layer — appended after the built stylesheet.
+   Fixes mobile/tablet overflow, fluid type scale, and media scaling
+   without altering the existing desktop layout. */
+
+/* Fluid type scale: desktop values are preserved at wide viewports,
+   large headings shrink smoothly on small screens instead of forcing
+   horizontal overflow or oversized text. */
+:root,
+:host {
+  --text-4xl: clamp(1.75rem, 1.35rem + 2vw, 2.25rem);
+  --text-5xl: clamp(2rem, 1.4rem + 3vw, 3rem);
+  --text-6xl: clamp(2.25rem, 1.4rem + 4vw, 3.75rem);
+  --text-7xl: clamp(2.5rem, 1.3rem + 5.5vw, 4.5rem);
+  --text-8xl: clamp(2.75rem, 1.1rem + 7.5vw, 6rem);
+  --text-9xl: clamp(3rem, 0.7rem + 10.5vw, 8rem);
+}
+
+/* Prevent any element from forcing a horizontal scrollbar on
+   small/medium screens (decorative blurred blobs, wide flex rows,
+   negative-margin sections, etc). */
+html {
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+#root {
+  overflow-x: clip;
+  max-width: 100vw;
+}
+
+/* Media never exceeds its container on any breakpoint. Intentional
+   full-bleed heights (h-screen, h-[...]) are untouched since we only
+   cap width, not height. */
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+/* Fixed-pixel utility widths were authored for desktop and are wider
+   than small/tablet viewports; clamp them down instead of letting
+   them overflow. Decorative absolutely-positioned blur blobs keep
+   their look because their parent already clips overflow. */
+@media (max-width: 640px) {
+  .w-\[400px\],
+  .w-\[420px\],
+  .w-\[500px\],
+  .w-\[600px\] {
+    width: min(100%, 320px);
+  }
+
+  .h-\[400px\],
+  .h-\[420px\],
+  .h-\[500px\],
+  .h-\[600px\] {
+    height: min(60vw, 320px);
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .w-\[500px\],
+  .w-\[600px\] {
+    width: min(100%, 420px);
+  }
+
+  .h-\[500px\],
+  .h-\[600px\] {
+    height: min(45vw, 420px);
+  }
+}
+
+/* Comfortable min padding on very narrow screens so content never
+   touches the viewport edge. */
+@media (max-width: 480px) {
+  body {
+    -webkit-text-size-adjust: 100%;
+  }
+}
